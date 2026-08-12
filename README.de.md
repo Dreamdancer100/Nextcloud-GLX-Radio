@@ -82,11 +82,17 @@ Ausführliche eingebaute Anleitung zu allem – Streams abspielen, eigene Sender
 
 ## Manuelle Installation per ZIP-Datei (SFTP / SSH)
 
-Falls diese App manuell als benutzerdefinierte App (`custom_apps`) installiert werden soll, folgen Sie dieser Anleitung.
+Falls diese App manuell als benutzerdefinierte App (`custom_apps`) installiert werden soll, folge dieser Anleitung.
 
-### Voraussetzungen in Nextcloud
-Stelle sicher, dass in deiner `config/config.php` das Verzeichnis für benutzerdefinierte Apps aktiv ist:
+### 1. Voraussetzungen in Nextcloud aktivieren
+Stelle sicher, dass in deiner `config/config.php` das Verzeichnis für benutzerdefinierte Apps aktiv ist. 
+Wenn du dich nicht mit Texteditoren wie `nano` im ssh Terminal auskennst, kannst du diesen Eintrag ganz einfach mit dem folgenden SSH-Befehl automatisch einfügen lassen:
 
+```bash
+sudo -u www-data php /var/www/nextcloud/occ config:system:set apps_paths 1 path --value="/var/www/nextcloud/custom_apps" && sudo -u www-data php /var/www/nextcloud/occ config:system:set apps_paths 1 url --value="/custom_apps" && sudo -u www-data php /var/www/nextcloud/occ config:system:set apps_paths 1 writable --value=true --type=boolean
+```
+
+*Zur Information – so sieht die Struktur danach in deiner `config/config.php` aus:*
 ```php
 'apps_paths' => array (
   0 => array (
@@ -102,46 +108,36 @@ Stelle sicher, dass in deiner `config/config.php` das Verzeichnis für benutzerd
 ),
 ```
 
-### Erstmalige Installation
-1. Verbinden dich per SFTP mit deinem Server.
-2. Navigieren in das Verzeichnis `/var/www/nextcloud/custom_apps/` wenn dieses nicht vorhanden ist erstelle Bitte in dem ordner nextcloud den Ordner `custom_apps` genau so geschrieben.
-3. Lade die zip Datei `glxradio-app_2.1.3.zip` in diesen Ordner hoch. bzw. die neueste Release hier von Github oder von meiner Homepage.
-4. ersetze die versions nummer aus zB.: `glxradio-app_2.1.3.zip` wird dann zB.: `glxradio-app_2.1.4.zip` wichtig damit die App funktioniert muss der name glxradio bleiben.
-5. Führe den folgenden kombinierten Befehl per SSH aus das (aktiviert den Wartungsmodus, entpackt die App, setzt die Rechte, aktiviert die App und schaltet den Wartungsmodus wieder aus):
-6. Danach sollte in deiner Nextcloud (vorher einmal deinen Browser die seite mit Strg. + F5 neu laden. Dann sollte das GLX Radio icon in deinem Nextcloud Menü vorhanden sein.
+### 2. Erstmalige Installation
+1. Verbinde dich per SFTP mit deinem Server.
+2. Navigiere in das Verzeichnis `/var/www/nextcloud/`. Falls der Ordner `custom_apps` dort noch nicht existiert, erstelle ihn bitte genau so geschrieben in diesem Verzeichnis.
+3. Lade die ZIP-Datei (z. B. `glxradio-app_2.1.3.zip` – das neueste Release von GitHub oder der Homepage) in den Ordner `custom_apps` hoch.
+4. Achte bei zukünftigen Versionen auf die Versionsnummer im Dateinamen (z. B. `glxradio-app_2.1.4.zip`). Wichtig: Damit die App funktioniert, muss der entpackte Ordnername immer `glxradio` bleiben.
+5. Führe den folgenden kombinierten Befehl per SSH aus. Dieser schaltet den Wartungsmodus an, prüft die Version, löscht alte Reste, entpackt die App sauber in das richtige Verzeichnis, setzt die Rechte, startet PHP-FPM neu, aktiviert die App und schaltet den Wartungsmodus wieder aus:
 
 ```bash
-cd /var/www/nextcloud/custom_apps
-unzip -p glxradio-app_2.1.3.zip glxradio/appinfo/info.xml | grep version
-sudo -u www-data php /var/www/nextcloud/occ app:disable glxradio
-rm -rf /var/www/nextcloud/apps/glxradio
-unzip -o glxradio-app_2.1.3.zip -d /var/www/nextcloud/apps/
-chown -R www-data:www-data /var/www/nextcloud/apps/glxradio
-systemctl restart php8.4-fpm
-sudo -u www-data php /var/www/nextcloud/occ app:enable glxradio
+sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --on && cd /var/www/nextcloud/custom_apps && unzip -p glxradio-app_2.1.3.zip glxradio/appinfo/info.xml | grep version && sudo -u www-data php /var/www/nextcloud/occ app:disable glxradio && rm -rf /var/www/nextcloud/custom_apps/glxradio && unzip -o glxradio-app_2.1.3.zip -d /var/www/nextcloud/custom_apps/ && chown -R www-data:www-data /var/www/nextcloud/custom_apps/glxradio && systemctl restart php8.4-fpm && sudo -u www-data php /var/www/nextcloud/occ app:enable glxradio && sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --off
 ```
----
-Danach solltest du eine erfolgsmeldung im terminal Fenster sehen 
+
+Danach solltest du eine Erfolgsmeldung im Terminal-Fenster sehen:
 ```bash
 glxradio enabled
 ```
+
+6. Lade anschließend deine Nextcloud-Seite im Browser einmal mit der Tastenkombination **Strg + F5** komplett neu. Danach ist das GLX Radio Icon in deinem Nextcloud-Menü vorhanden.
+
 ---
-### Update der App
-Um eine neuere Version der App einzuspielen, lade dir die neue `glx-app_version.zip` per SFTP in den `custom_apps`-Ordner und führe diesen kombinierten Befehl aus:
+
+### 3. Update der App
+Um eine neuere Version der App einzuspielen, lade dir die neue ZIP-Datei (z. B. `glxradio-app_2.1.4.zip`) per SFTP in den `custom_apps`-Ordner und führe diesen angepassten Befehl in einem Rutsch aus (ersetze `glxradio-app_2.1.3.zip` mit zB.: `glxradio-app_2.1.4.zip` im Befehl einfach durch deinen neuen Dateinamen):
 
 ```bash
-cd /var/www/nextcloud/custom_apps
-unzip -p glxradio-app_2.1.3.zip glxradio/appinfo/info.xml | grep version
-sudo -u www-data php /var/www/nextcloud/occ app:disable glxradio
-rm -rf /var/www/nextcloud/apps/glxradio
-unzip -o glxradio-app_2.1.3.zip -d /var/www/nextcloud/apps/
-chown -R www-data:www-data /var/www/nextcloud/apps/glxradio
-systemctl restart php8.4-fpm
-sudo -u www-data php /var/www/nextcloud/occ app:enable glxradio
+sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --on && cd /var/www/nextcloud/custom_apps && unzip -p glxradio-app_2.1.4.zip glxradio/appinfo/info.xml | grep version && sudo -u www-data php /var/www/nextcloud/occ app:disable glxradio && rm -rf /var/www/nextcloud/custom_apps/glxradio && unzip -o glxradio-app_2.1.4.zip -d /var/www/nextcloud/custom_apps/ && chown -R www-data:www-data /var/www/nextcloud/custom_apps/glxradio && systemctl restart php8.4-fpm && sudo -u www-data php /var/www/nextcloud/occ app:enable glxradio && sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --off
 ```
----
-nach der installation kannst du per sftp auch alle zip dateien in custom_apps löschen wenn du keinen Daten Müll haben möchtest
----
+
+*Tipp: Nach der erfolgreichen Installation kannst du die hochgeladenen ZIP-Dateien im Ordner `custom_apps` per SFTP löschen, um Datenmüll zu vermeiden.*
+Solltest du Daten Müll nicht erwünschen kannst du alle zip Dateien im custom_apps Ordner löschen das 
+entpackte und installierte App liegt dann unter `/var/www/nextcloud/apps/`
 
 ## 🔗 Mehr über diese APP
 
