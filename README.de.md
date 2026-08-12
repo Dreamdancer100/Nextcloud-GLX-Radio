@@ -21,7 +21,7 @@
 
 ---
 
-## 📸 Überblick & Screenshots
+## 📸 Überblick, installation & Screenshots
 
 ### 1️⃣ Haupt-Ansicht (Übersicht)
 
@@ -80,14 +80,45 @@ Ausführliche eingebaute Anleitung zu allem – Streams abspielen, eigene Sender
 - ☁️ Nextcloud (kompatibel mit den aktuellen Hauptversionen)
 - 🐘 PHP 8.0 oder höher
 
----
+## Manuelle Installation per ZIP-Datei (SFTP / SSH)
 
-## 📦 Installation
+Falls diese App manuell als benutzerdefinierte App (`custom_apps`) installiert werden soll, folgen Sie dieser Anleitung.
 
-1. ⬇️ Dieses Repository in dein Nextcloud-Verzeichnis `apps/` herunterladen oder klonen (der Ordner muss **`glxradio`** heißen).
-2. 🖱️ Die App im Nextcloud-Administrationsbereich aktivieren.
+### Voraussetzungen in Nextcloud
+Stellen Sie sicher, dass in Ihrer `config/config.php` das Verzeichnis für benutzerdefinierte Apps aktiv ist:
 
----
+```php
+'apps_paths' => array (
+  0 => array (
+    'path' => '/var/www/nextcloud/apps',
+    'url' => '/apps',
+    'writable' => false,
+  ),
+  1 => array (
+    'path' => '/var/www/nextcloud/custom_apps',
+    'url' => '/custom_apps',
+    'writable' => true,
+  ),
+),
+```
+
+### Erstmalige Installation
+1. Verbinden Sie sich per SFTP mit Ihrem Server.
+2. Navigieren Sie in das Verzeichnis `/var/www/nextcloud/custom_apps/`.
+3. Laden Sie die Datei `<appname>.zip` in diesen Ordner hoch.
+4. Führen Sie den folgenden kombinierten Befehl per SSH aus (aktiviert den Wartungsmodus, entpackt die App, setzt die Rechte, aktiviert die App und schaltet den Wartungsmodus wieder aus):
+
+```bash
+sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --on && cd /var/www/nextcloud/custom_apps && unzip -o <appname>.zip && chown -R www-data:www-data <appname> && sudo -u www-data php /var/www/nextcloud/occ app:enable <appname> && sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --off
+```
+
+### Update der App
+Um eine neuere Version der App einzuspielen, laden Sie die neue `<appname>.zip` per SFTP in den `custom_apps`-Ordner und führen Sie diesen kombinierten Befehl aus:
+
+```bash
+sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --on && cd /var/www/nextcloud/custom_apps && unzip -o <appname>.zip && chown -R www-data:www-data <appname> && sudo -u www-data php /var/www/nextcloud/occ upgrade && sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --off
+```
+
 
 ## 🔗 Mehr über diese APP
 
