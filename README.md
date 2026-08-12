@@ -74,69 +74,88 @@ Comprehensive built-in instructions covering everything — playing streams, add
 
 ---
 
-## 🧩 Requirements
+## 🧩 Prerequisites
 
-- ☁️ Nextcloud (compatible with recent major versions)
+- ☁️ Nextcloud (compatible with current major versions)
 - 🐘 PHP 8.0 or higher
-
----
 
 ## Manual Installation via ZIP File (SFTP / SSH)
 
 If you want to install this app manually as a custom app (`custom_apps`), follow these instructions.
 
-### 1. Enable Prerequisites in Nextcloud
+### Enable Prerequisites in Nextcloud
 Ensure that your `config/config.php` is configured to allow custom apps. 
-If you are not comfortable using text editors like `nano` inside the SSH terminal, you can easily inject this configuration automatically using the following SSH command:
+If you are not comfortable using text editors like `nano` inside the SSH terminal, 
+you can easily inject this configuration automatically using the following SSH command:
 
 ```bash
-sudo -u www-data php /var/www/nextcloud/occ config:system:set apps_paths 1 path --value="/var/www/nextcloud/custom_apps" && sudo -u www-data php /var/www/nextcloud/occ config:system:set apps_paths 1 url --value="/custom_apps" && sudo -u www-data php /var/www/nextcloud/occ config:system:set apps_paths 1 writable --value=true --type=boolean
+sudo -u www-data php /var/www/nextcloud/occ config:system:set apps_paths 1 path --value="/var/www/nextcloud/custom_apps" &&
+sudo -u www-data php /var/www/nextcloud/occ config:system:set apps_paths 1 url --value="/custom_apps" &&
+sudo -u www-data php /var/www/nextcloud/occ config:system:set apps_paths 1 writable --value=true --type=boolean
 ```
 
 *For information – this is how the structure will look inside your `config/config.php` afterwards:*
+
 ```php
 'apps_paths' => array (
-  0 => array (
-    'path' => '/var/www/nextcloud/apps',
-    'url' => '/apps',
-    'writable' => false,
-  ),
-  1 => array (
-    'path' => '/var/www/nextcloud/custom_apps',
-    'url' => '/custom_apps',
-    'writable' => true,
-  ),
+   0 => array (
+     'path' => '/var/www/nextcloud/apps',
+     'url' => '/apps',
+     'writable' => false,
+   ),
+   1 => array (
+     'path' => '/var/www/nextcloud/custom_apps',
+     'url' => '/custom_apps',
+     'writable' => true,
+   ),
 ),
 ```
 
-### 2. First-Time Installation
+### First-Time Installation
 1. Connect to your server via SFTP.
-2. Navigate to the `/var/www/nextcloud/` directory. If the `custom_apps` folder does not exist yet, please create it inside this directory exactly as written.
-3. Upload the ZIP file (e.g., `glxradio-app_2.1.3.zip` – the latest release from GitHub or the homepage) into the `custom_apps` folder.
-4. For future versions, pay attention to the version number in the filename (e.g., `glxradio-app_2.1.4.zip`). Important: For the app to function properly, the extracted folder name must always remain `glxradio`.
-5. Execute the following chained command via SSH. This enables maintenance mode, checks the version, removes old remains, extracts the app cleanly into the correct directory, fixes permissions, restarts PHP-FPM, enables the app, and turns maintenance mode off:
+2. Navigate to the `/var/www/nextcloud/` directory. If the `custom_apps` folder does not exist yet,
+3. please create it inside this directory exactly as written.
+4. Upload the ZIP file (e.g., `glxradio-app_2.1.3.zip` – the latest release from GitHub or the homepage)
+5. into the `custom_apps` folder.
+6. For future versions, pay attention to the version number in the filename (e.g., `glxradio-app_2.1.4.zip`).
+7. Important: For the app to function properly, the extracted folder name must always remain `glxradio`.
+   Execute the following chained command via SSH. This enables maintenance mode,
+   checks the version, removes old remains, extracts the app cleanly into the correct directory,
+   fixes permissions, restarts PHP-FPM, enables the app, and turns maintenance mode off:
 
 ```bash
-sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --on && cd /var/www/nextcloud/custom_apps && unzip -p glxradio-app_2.1.3.zip glxradio/appinfo/info.xml | grep version && sudo -u www-data php /var/www/nextcloud/occ app:disable glxradio && rm -rf /var/www/nextcloud/custom_apps/glxradio && unzip -o glxradio-app_2.1.3.zip -d /var/www/nextcloud/custom_apps/ && chown -R www-data:www-data /var/www/nextcloud/custom_apps/glxradio && systemctl restart php8.4-fpm && sudo -u www-data php /var/www/nextcloud/occ app:enable glxradio && sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --off
+sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --on && cd /var/www/nextcloud/custom_apps && unzip -p
+glxradio-app_2.1.3.zip glxradio/appinfo/info.xml | grep version && sudo -u www-data php /var/www/nextcloud/occ app:disable
+glxradio && rm -rf /var/www/nextcloud/custom_apps/glxradio && unzip -o glxradio-app_2.1.3.zip -d /var/www/nextcloud/custom_apps/ &&
+chown -R www-data:www-data /var/www/nextcloud/custom_apps/glxradio && systemctl restart php8.4-fpm &&
+sudo -u www-data php /var/www/nextcloud/occ app:enable glxradio && sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --off
 ```
 
 Afterwards, you should see a success message in your terminal window:
+
 ```bash
 glxradio enabled
 ```
 
 6. Finally, completely reload your Nextcloud page in the browser using the shortcut **Ctrl + F5**. The GLX Radio icon will then appear in your Nextcloud menu.
 
----
-
-### 3. Updating the App
-To update the app to a newer version, upload the new ZIP file (e.g., `glxradio-app_2.1.4.zip`) via SFTP into the `custom_apps` folder and run this chained command in one single go (simply replace `glxradio-app_2.1.3.zip` with e.g. `glxradio-app_2.1.4.zip` in the command with your new filename):
+### Updating the App
+To update the app to a newer version, upload the new ZIP file (e.g., `glxradio-app_2.1.4.zip`) 
+per SFTP into the `custom_apps` folder and run this chained 
+command in one single go (simply replace `glxradio-app_2.1.3.zip` with e.g.: `glxradio-app_2.1.4.zip` in the command with your new filename):
 
 ```bash
-sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --on && cd /var/www/nextcloud/custom_apps && unzip -p glxradio-app_2.1.4.zip glxradio/appinfo/info.xml | grep version && sudo -u www-data php /var/www/nextcloud/occ app:disable glxradio && rm -rf /var/www/nextcloud/custom_apps/glxradio && unzip -o glxradio-app_2.1.4.zip -d /var/www/nextcloud/custom_apps/ && chown -R www-data:www-data /var/www/nextcloud/custom_apps/glxradio && systemctl restart php8.4-fpm && sudo -u www-data php /var/www/nextcloud/occ app:enable glxradio && sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --off
+sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --on && cd /var/www/nextcloud/custom_apps && unzip -p
+glxradio-app_2.1.4.zip glxradio/appinfo/info.xml | grep version && sudo -u www-data php /var/www/nextcloud/occ
+app:disable glxradio && rm -rf /var/www/nextcloud/custom_apps/glxradio && unzip -o glxradio-app_2.1.4.zip -d
+/var/www/nextcloud/custom_apps/ && chown -R www-data:www-data /var/www/nextcloud/custom_apps/glxradio &&
+systemctl restart php8.4-fpm && sudo -u www-data php /var/www/nextcloud/occ app:enable glxradio &&
+sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --off
 ```
 
-*Tip: After a successful installation, you can delete the uploaded ZIP files inside the `custom_apps` folder via SFTP to avoid accumulation of data trash. If you don't want data trash, you can delete all zip files in the custom_apps folder; the extracted and installed app is located under `/var/www/nextcloud/apps/`.*
+*Tip: After a successful installation, you can delete the uploaded ZIP files inside the `custom_apps` folder 
+via SFTP to avoid accumulation of data trash. The extracted and installed app is located and ready to use inside the folder `/var/www/nextcloud/custom_apps/glxradio`.*
+
 
 
 ---
