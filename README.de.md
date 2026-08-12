@@ -104,11 +104,11 @@ Stelle sicher, dass in deiner `config/config.php` das Verzeichnis für benutzerd
 
 ### Erstmalige Installation
 1. Verbinden dich per SFTP mit deinem Server.
-2. Navigieren in das Verzeichnis `/var/www/nextcloud/custom_apps/`.
+2. Navigieren in das Verzeichnis `/var/www/nextcloud/custom_apps/` wenn dieses nicht vorhanden ist erstelle Bitte in dem ordner nextcloud den Ordner `custom_apps` genau so geschrieben.
 3. Lade die zip Datei `glxradio-app_2.1.3.zip` in diesen Ordner hoch. bzw. die neueste Release hier von Github oder von meiner Homepage.
-4. Führe den folgenden kombinierten Befehl per SSH aus das (aktiviert den Wartungsmodus, entpackt die App, setzt die Rechte, aktiviert die App und schaltet den Wartungsmodus wieder aus):
-5. Danach sollte in deiner Nextcloud (vorher einmal deinen Browser die seite mit Strg. + F5 neu laden. Dann sollte das GLX Radio icon in deinem Nextcloud Menü vorhanden sein.
-6. ersetze die versions nummer aus zB.: `glxradio-app_2.1.3.zip` wird dann `glxradio-app_2.1.4.zip` wichtig damit die App funktioniert muss der name glxradio bleiben.
+4. ersetze die versions nummer aus zB.: `glxradio-app_2.1.3.zip` wird dann zB.: `glxradio-app_2.1.4.zip` wichtig damit die App funktioniert muss der name glxradio bleiben.
+5. Führe den folgenden kombinierten Befehl per SSH aus das (aktiviert den Wartungsmodus, entpackt die App, setzt die Rechte, aktiviert die App und schaltet den Wartungsmodus wieder aus):
+6. Danach sollte in deiner Nextcloud (vorher einmal deinen Browser die seite mit Strg. + F5 neu laden. Dann sollte das GLX Radio icon in deinem Nextcloud Menü vorhanden sein.
 
 ```bash
 cd /var/www/nextcloud/custom_apps
@@ -120,7 +120,12 @@ chown -R www-data:www-data /var/www/nextcloud/apps/glxradio
 systemctl restart php8.4-fpm
 sudo -u www-data php /var/www/nextcloud/occ app:enable glxradio
 ```
-
+---
+Danach solltest du eine erfolgsmeldung im terminal Fenster sehen 
+```bash
+glxradio enabled
+```
+---
 ### Update der App
 Um eine neuere Version der App einzuspielen, lade dir die neue `glx-app_version.zip` per SFTP in den `custom_apps`-Ordner und führe diesen kombinierten Befehl aus:
 
