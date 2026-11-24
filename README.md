@@ -21,6 +21,26 @@
 
 ---
 
+## 📖 About GLX-Radio for Nextcloud
+
+### Your radio stations, right in Nextcloud
+
+GLX Radio is a slim radio app for Nextcloud. Listen to your favourite internet radio stations directly in your cloud, without an extra program. The app follows the look of Nextcloud and works in desktop and mobile browsers.
+
+### Thousands of stations and your favourites
+
+Search thousands of stations from the free radio-browser.info database by name or genre and keep your personal favourites list, saved per user and sorted into your own folders. Station logos can come from your own Nextcloud folder.
+
+### Keeps playing while you work
+
+The player at the top keeps playing while you switch to other Nextcloud apps. Together with GLX Fullscreen Apps the radio starts as a home-screen shortcut on your phone without the Nextcloud header.
+
+### Free and open
+
+GLX Radio is free and open source under the AGPL, for Nextcloud 31 to 34. Standalone versions without Nextcloud are available as GLX Radio Windows and GLX Radio macOS.
+
+---
+
 ## 📸 Overview & Screenshots
 
 ### 1️⃣ Main Dashboard (Overview)
@@ -28,7 +48,7 @@
 The main interface features a **persistent top player** that keeps playing even when you navigate through different views — plus custom folder organization in the sidebar, live stream status, detailed station info, and your most-played statistics. 🎶
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Dreamdancer100/Nextcloud-GLX-Radio/main/overview.png" alt="GLX-Radio Overview" width="850">
+  <img src="screenshots/01-overview.jpg" alt="GLX-Radio Overview" width="850">
 </p>
 
 ---
@@ -38,7 +58,7 @@ The main interface features a **persistent top player** that keeps playing even 
 Search and explore popular external radio stations live from **`radio-browser.info`** (sorted by popularity) and add them straight to your favorites with a single click. 🔍➕
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Dreamdancer100/Nextcloud-GLX-Radio/main/external%20radio%20stations.png" alt="External Radio Stations" width="850">
+  <img src="screenshots/02-external-radio-stations.jpg" alt="External Radio Stations" width="850">
 </p>
 
 ---
@@ -48,7 +68,7 @@ Search and explore popular external radio stations live from **`radio-browser.in
 Configure station logos, link your custom Nextcloud storage folder for icons (e.g., `/RadioLogos`), create custom sorting folders for your sidebar, and manage app configuration. ⚙️
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Dreamdancer100/Nextcloud-GLX-Radio/main/settings%20page.png" alt="Settings Page" width="850">
+  <img src="screenshots/03-settings-page.jpg" alt="Settings Page" width="850">
 </p>
 
 ---
@@ -58,7 +78,7 @@ Configure station logos, link your custom Nextcloud storage folder for icons (e.
 Comprehensive built-in instructions covering everything — playing streams, adding custom stations manually, editing/deleting favorites, managing folders, and export/import options. 📖
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Dreamdancer100/Nextcloud-GLX-Radio/main/app%20description.png" alt="App Description & Usage" width="850">
+  <img src="screenshots/04-app-description.jpg" alt="App Description & Usage" width="850">
 </p>
 
 ---
