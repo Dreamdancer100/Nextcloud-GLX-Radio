@@ -186,6 +186,28 @@ via SFTP to avoid accumulation of data trash. The extracted and installed app is
 
 ---
 
+<!-- glx-family:start -->
+## 🧭 The GLX program family
+
+GLX Radio Nextcloud belongs to these GLX program groups:
+
+**GLX Radio** · [show group](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-radio&type=repositories)
+- [GLX Radio Windows](https://github.com/Dreamdancer100/GLX-Radio-Windows) – internet radio player for Windows
+- [GLX Radio macOS](https://github.com/Dreamdancer100/GLX-Radio-macOS) – internet radio player for macOS
+
+**Nextcloud apps & helpers** · [show group](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-nextcloud&type=repositories)
+- [GLX Mail Guard](https://github.com/Dreamdancer100/GLX-Mail-Guard) – Nextcloud app: one block list for all mail accounts
+- [GLX Photo Manager](https://github.com/Dreamdancer100/GLX-Photo-Manager-Nextcloud-App-) – Nextcloud app that sorts and cleans up photo collections
+- [GLX Fullscreen Apps](https://github.com/Dreamdancer100/Nextcloud-GLX-Fullscreen-Apps) – Nextcloud app: run apps in fullscreen
+- [GLX Mail Reload](https://github.com/Dreamdancer100/Nextcloud-GLX-Mail-Reload) – Nextcloud app that keeps Nextcloud Mail up to date
+- [GLX Passwords](https://github.com/Dreamdancer100/GLX-Passwords) – Firefox password assistant for Nextcloud Passwords
+- [GLX Senden An](https://github.com/Dreamdancer100/GLX-Senden-An) – Firefox add-on that sends images to your Nextcloud
+
+🔎 [All GLX programs on GitHub](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-tools&type=repositories)
+<!-- glx-family:end -->
+
+---
+
 ## 📄 License
 
 This project is licensed under the **AGPL-3.0-or-later** license. See the [LICENSE](LICENSE) file for details.
