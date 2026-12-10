@@ -94,6 +94,72 @@ Comprehensive built-in instructions covering everything — playing streams, add
 
 ---
 
+<!-- glx-inhalt:start -->
+## 🔍 What's inside
+
+As of GLX-Radio **2.2.0** (05.11.2026), for **Nextcloud 31 to 34** (PHP 8.0 or newer). The app is free.
+
+### 🧭 The side menu
+
+| Item | What it does |
+|---|---|
+| **Radio** | Your favorites with running numbers |
+| **Your station folders** | One item per folder, showing only that folder's stations |
+| **Search** | Station name or genre, in your favorites and in radio-browser.info |
+| **External radio stations** | The most popular German stations live from radio-browser.info, with their own search and "Load more" |
+| **Own station** | Enter name, stream link, logo and folder |
+| **Export / Import** | Save all favorites with folders to a file and load them back |
+| **Usage** | Short guide to all features |
+| **Settings** | Station logos, logo folder, station folders |
+| **Equalizer** | Adjust the sound |
+| **Mini player** | Open a small player window |
+
+Plus the **Station info** and **Most played** boxes.
+
+### 📻 Player
+
+- **Header that always stays visible:** logo, station name, current title, play/pause, previous/next through your favorites, mute, volume
+- **Station info:** genre, bitrate, codec, country, language and connection quality
+- **Most played:** your most frequent stations with a counter
+- **Small player window:** about half the screen width, only the player. It is a remote control; the sound keeps playing in the main window. A button on the station logo folds out the list of your own stations below it.
+- **Runs in the browser:** in the GLX Browser, Chrome, Edge, Firefox or Safari, on the PC as well as on iPhone, iPad and Android
+
+### 🔁 The built-in stream proxy
+
+- Stations play through your Nextcloud, so **unencrypted streams** (http) also play in the cloud (https)
+- Resolves **playlists** by itself: `.m3u`, `.m3u8`, `.pls`, `.asx`
+- Reads the **current title** from the stream (Icy metadata) when the station sends it
+
+### ⭐ Favorites and order
+
+- **Favorites** with the star from search and external radio stations
+- **Gear per station:** name, stream link, logo, folder, **position in the list** and delete station (with a yes/no prompt)
+- **Order** by position number. Previous and Next in the player step through exactly this order.
+- **Station folders** can be created and deleted. Deleting a folder keeps its stations.
+- **Station logos** as an image link or straight from your Nextcloud files (logo folder, default `/RadioLogos`). Logos can also be switched off completely.
+- **Export and import** as a file; missing folders are created on import
+- Favorites and settings are stored **per Nextcloud user** on your own server
+
+### 🎚️ Equalizer
+
+- **10 bands:** 31 Hz · 62 Hz · 125 Hz · 250 Hz · 500 Hz · 1 kHz · 2 kHz · 4 kHz · 8 kHz · 16 kHz, each ±12 dB
+- **Preamp** from −12 to +6 dB
+- **11 presets:** Flat · Rock · Pop · Jazz · Classical · Dance · Bass boost · Treble boost · Speech · Loudness · Night mode
+- **Save own presets**, "All to zero"
+
+### 📱 iPhone, Apple Watch and CarPlay
+
+- Lock screen, Apple Watch and CarPlay show the **station logo as cover**, station name and current title
+- Play/pause and volume can be used there; previous/next steps through your stations
+- If another app interrupts playback (for example a navigation announcement or a phone call), GLX-Radio tries to resume by itself for **up to 15 minutes**
+
+### 🤝 Working together
+
+- **GLX Radio Windows** grew out of this app and can do everything it can, as a standalone program without Nextcloud. The backup file from "Export" loads there directly, so favorites and folders move to your PC.
+<!-- glx-inhalt:end -->
+
+---
+
 ## 🧩 Prerequisites
 
 - ☁️ Nextcloud (compatible with current major versions)

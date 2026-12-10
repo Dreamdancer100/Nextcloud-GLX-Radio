@@ -95,6 +95,72 @@ Ausführliche eingebaute Anleitung zu allem – Streams abspielen, eigene Sender
 
 ---
 
+<!-- glx-inhalt:start -->
+## 🔍 Was steckt drin
+
+Stand: GLX-Radio **2.2.0** vom 05.11.2026, für **Nextcloud 31 bis 34** (PHP 8.0 oder neuer). Die App ist kostenlos.
+
+### 🧭 Das Seitenmenü
+
+| Punkt | Was dort passiert |
+|---|---|
+| **Radio** | Deine Favoriten mit laufender Nummer |
+| **Eigene Sender-Ordner** | Je Ordner ein eigener Punkt, zeigt nur die Sender dieses Ordners |
+| **Suche** | Sendername oder Genre, in deinen Favoriten und in radio-browser.info |
+| **Externe Radiosender** | Die beliebtesten deutschen Sender live von radio-browser.info, mit eigener Suche und „Mehr laden“ |
+| **Eigener Sender** | Name, Stream-Link, Logo und Ordner eintragen |
+| **Exportieren / Importieren** | Alle Favoriten mit Ordnern als Datei sichern und wieder einspielen |
+| **Benutzung** | Kurzanleitung zu allen Funktionen |
+| **Einstellungen** | Sender-Logos, Logo-Ordner, Sender-Ordner |
+| **Equalizer** | Klang einstellen |
+| **Mini-Player** | Kleines Player-Fenster öffnen |
+
+Dazu kommen die Kästen **Sender-Infos** und **Meist gespielt**.
+
+### 📻 Player
+
+- **Kopfzeile, die immer sichtbar bleibt:** Logo, Sendername, laufender Titel, Play/Pause, Vor/Zurück durch die Favoriten, Ton aus, Lautstärke
+- **Sender-Infos:** Genre, Bitrate, Codec, Land, Sprache und Verbindungsqualität
+- **Meist gespielt:** deine häufigsten Sender mit Zähler
+- **Kleines Player-Fenster:** etwa halbe Bildschirmbreite, nur der Player. Es ist eine Fernbedienung, der Ton läuft im Hauptfenster weiter. Ein Knopf auf dem Senderlogo klappt darunter die Liste deiner eigenen Sender auf.
+- **Läuft im Browser:** im GLX Browser, in Chrome, Edge, Firefox oder Safari, am PC genauso wie auf iPhone, iPad und Android
+
+### 🔁 Der eingebaute Durchreicher (Stream-Proxy)
+
+- Sender laufen über deine Nextcloud, damit auch **unverschlüsselte Streams** (http) in der Cloud (https) spielen
+- Löst **Wiedergabelisten** selbst auf: `.m3u`, `.m3u8`, `.pls`, `.asx`
+- Liest den **laufenden Titel** aus dem Stream (Icy-Metadaten), wenn der Sender ihn mitschickt
+
+### ⭐ Favoriten und Ordnung
+
+- **Favoriten** per Stern aus Suche und Externe Radiosender
+- **Zahnrad je Sender:** Name, Stream-Link, Logo, Ordner, **Platz in der Liste** und Sender löschen (mit Ja/Nein-Abfrage)
+- **Reihenfolge** über die Platznummer. Vor und Zurück im Player blättern genau in dieser Reihenfolge.
+- **Sender-Ordner** anlegen und löschen. Beim Löschen eines Ordners bleiben die Sender erhalten.
+- **Sender-Logos** als Bild-Link oder direkt aus deinen Nextcloud-Dateien (Logo-Ordner, Vorgabe `/RadioLogos`). Logos lassen sich auch ganz ausschalten.
+- **Export und Import** als Datei, fehlende Ordner werden beim Import neu angelegt
+- Favoriten und Einstellungen liegen **je Nextcloud-Benutzer** auf deinem eigenen Server
+
+### 🎚️ Equalizer
+
+- **10 Bänder:** 31 Hz · 62 Hz · 125 Hz · 250 Hz · 500 Hz · 1 kHz · 2 kHz · 4 kHz · 8 kHz · 16 kHz, je ±12 dB
+- **Vorverstärkung** von −12 bis +6 dB
+- **11 Vorgaben:** Flach · Rock · Pop · Jazz · Klassik · Dance · Bass-Anhebung · Höhen-Anhebung · Sprache · Loudness · Nachtmodus
+- **Eigene Vorgaben** speichern, „Alles auf Null“
+
+### 📱 iPhone, Apple Watch und CarPlay
+
+- Sperrbildschirm, Apple Watch und CarPlay zeigen **Sender-Logo als Cover**, Sendername und laufenden Titel
+- Play/Pause und Lautstärke lassen sich dort bedienen, Vor/Zurück blättert durch deine Sender
+- Unterbricht eine andere App die Wiedergabe (zum Beispiel eine Ansage oder ein Telefonat), versucht GLX-Radio danach **bis zu 15 Minuten lang** von selbst weiterzuspielen
+
+### 🤝 Zusammenspiel
+
+- **GLX Radio Windows** ist aus dieser App entstanden und kann alles, was sie kann, als eigenes Programm ohne Nextcloud. Die Sicherungsdatei aus „Exportieren“ lässt sich dort direkt laden, so ziehen Favoriten und Ordner auf den PC um.
+<!-- glx-inhalt:end -->
+
+---
+
 ## 🧩 Voraussetzungen
 
 - ☁️ Nextcloud (kompatibel mit den aktuellen Hauptversionen)
